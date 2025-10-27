@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>员工信息收集表</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+        .thank-you-message {
+            display: none;
+            text-align: center;
+            font-size: 24px;
+            color: #4CAF50;
+            padding: 50px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"],
+        input[type="tel"],
+        select,
+        input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        input[type="date"]:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+        .checkbox-group {
+            margin-top: 10px;
+        }
+        .checkbox-item {
+            margin-bottom: 8px;
+        }
+        .checkbox-item label {
+            display: inline;
+            font-weight: normal;
+            margin-left: 5px;
+        }
+        .submit-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+        .required:after {
+            content: " *";
+            color: red;
+        }
+        .section-title {
+            font-size: 18px;
+            color: #333;
+            margin: 25px 0 15px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container" id="formContainer">
+        <h1>员工信息收集</h1>
+        <form id="employeeForm">
+            <div class="form-group">
+                <label for="name" class="required">员工姓名</label>
+                <input type="text" id="name" name="name" required placeholder="请输入员工姓名">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone" class="required">手机号码</label>
+                <input type="tel" id="phone" name="phone" required placeholder="请输入11位手机号码" pattern="[0-9]{11}">
+            </div>
+            
+            <div class="form-group">
+                <label for="department" class="required">所属部门</label>
+                <select id="department" name="department" required>
+                    <option value="">请选择部门</option>
+                    <option value="人事部">人事部</option>
+                    <option value="财务部">财务部</option>
+                    <option value="技术部">技术部</option>
+                    <option value="市场部">市场部</option>
+                    <option value="销售部">销售部</option>
+                    <option value="客服部">客服部</option>
+                    <option value="其他">其他</option>
+                </select>
+            </div>
+            
+            <div class="section-title">"十不要、八严禁"宣贯学习情况</div>
+            
+            <div class="form-group">
+                <label class="required">是否已完成"十不要、八严禁"宣贯学习</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="radio" id="study_yes" name="study_completed" value="是" required>
+                        <label for="study_yes">是，已完成学习</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="radio" id="study_no" name="study_completed" value="否">
+                        <label for="study_no">否，尚未完成学习</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group" id="studyDateGroup" style="display: none;">
+                <label for="study_date" class="required">学习完成日期</label>
+                <input type="date" id="study_date" name="study_date">
+            </div>
+            
+            <button type="submit" class="submit-btn">提交信息</button>
+        </form>
+    </div>
+
+    <div class="thank-you-message" id="thankYouMessage">
+        <h2>谢谢反馈！</h2>
+        <p>您的信息已成功提交</p>
+    </div>
+
+    <script>
+        // 显示/隐藏学习日期字段
+        document.querySelectorAll('input[name="study_completed"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const dateGroup = document.getElementById('studyDateGroup');
+                if (this.value === '是') {
+                    dateGroup.style.display = 'block';
+                    document.getElementById('study_date').required = true;
+                } else {
+                    dateGroup.style.display = 'none';
+                    document.getElementById('study_date').required = false;
+                }
+            });
+        });
+        
+        document.getElementById('employeeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const department = document.getElementById('department').value;
+            const studyCompleted = document.querySelector('input[name="study_completed"]:checked')?.value;
+            const studyDate = document.getElementById('study_date')?.value;
+            
+            // 简单验证
+            if (!name || !phone || !department || !studyCompleted) {
+                alert('请填写所有必填字段！');
+                return;
+            }
+            
+            if (!/^[0-9]{11}$/.test(phone)) {
+                alert('请输入有效的11位手机号码！');
+                return;
+            }
+            
+            if (studyCompleted === '是' && !studyDate) {
+                alert('请选择学习完成日期！');
+                return;
+            }
+            
+            // 隐藏表单，显示感谢信息
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('thankYouMessage').style.display = 'block';
+            
+            // 这里可以添加表单提交逻辑，如AJAX请求
+            // 示例：使用fetch API提交数据到服务器
+            /*
+            fetch('your-server-endpoint', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: name,
+                    phone: phone,
+                    department: department,
+                    studyCompleted: studyCompleted,
+                    studyDate: studyDate
+                }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Success:', data);
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+            });
+            */
+        });
+    </script>
+</body>
+</html>
